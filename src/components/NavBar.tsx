@@ -1,40 +1,42 @@
-import { Link } from "react-router";
+import { NavLink } from "react-router";
 
-type AllowedPage = "Home" | "Projects" | "About" | "Components";
+// type AllowedPage = "/" | "/projects" | "/about" | "/components";
 
-function NavBar({ activePage }: { activePage: AllowedPage }) {
-  return (
-    <nav>
-      <ul>
-        <li>
-          <Link to="/" className={activePage === "Home" ? "active" : ""}>
-            Home
-          </Link>
-        </li>
-        <li>
-          <Link
-            to="/projects"
-            className={activePage === "Projects" ? "active" : ""}
-          >
-            Projects
-          </Link>
-        </li>
-        <li>
-          <Link to="/about" className={activePage === "About" ? "active" : ""}>
-            About
-          </Link>
-        </li>
-        <li>
-          <Link
-            to="/components"
-            className={activePage === "Components" ? "active" : ""}
-          >
-            Components
-          </Link>
-        </li>
-      </ul>
-    </nav>
-  );
+function NavBar() {
+    return (
+        <nav>
+            <div className="logo-ct"></div>
+            <ul>
+                <li>
+                    <NavLink to="/" className={({ isActive }) => (isActive ? "active" : "")}>
+                        Home
+                    </NavLink>
+                </li>
+                <li>
+                    <NavLink
+                        to="/projects"
+                        className={({ isActive }) => (isActive ? "active" : "")}
+                    >
+                        Projects
+                    </NavLink>
+                </li>
+                <li>
+                    <NavLink to="/about" className={({ isActive }) => (isActive ? "active" : "")}>
+                        About
+                    </NavLink>
+                </li>
+                <li>
+                    <NavLink
+                        to="/components"
+                        className={({ isActive }) => (isActive ? "active" : "")}
+                    >
+                        Components
+                    </NavLink>
+                </li>
+            </ul>
+            <div className="control-icons-ct"></div>
+        </nav>
+    );
 }
 
 export default NavBar;

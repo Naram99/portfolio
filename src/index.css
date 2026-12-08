@@ -1,23 +1,53 @@
+/* RESET */
 *,
 *::before,
 *::after {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
 }
 
 :root {
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+    --h: 231;
+    --primary: light-dark(hsl(var(--h), 0%, 0%), hsl(var(--h), 0%, 95%));
+    --secondary: light-dark(hsl(var(--h), 0%, 30%), hsl(var(--h), 0%, 65%));
+
+    --main: hsl(var(--h), 100%, 27%);
+
+    --bg: light-dark(hsl(var(--h), 0%, 80%), hsl(var(--h), 0%, 0%));
+    --bg-secondary: light-dark(hsl(var(--h), 0%, 90%), hsl(var(--h), 0%, 10%));
+    --bg-elevated: light-dark(hsl(var(--h), 0%, 100%), hsl(var(--h), 0%, 20%));
+    /* --background: hsl(var(--h), 0%, 0%); */
+
+    --main-layout-max-width: 1300px;
+    --nav-height: 4rem;
+
+    @media (max-width: 1024px) {
+        font-size: 16px;
+    }
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #000;
-  }
+    :root {
+        --bg: #000;
+    }
 }
 
 body {
-  font-size: 16px;
+    font-size: 16px;
+    background: linear-gradient(to top left, var(--main) 0%, var(--bg) 25%);
+    background-attachment: fixed;
+    font-family: "Montserrat", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: normal;
+    font-style: normal;
 }
